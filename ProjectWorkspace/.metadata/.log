@@ -1,0 +1,24 @@
+!SESSION 2026-05-09 18:30:28.521 -----------------------------------------------
+eclipse.buildId=Version 1.18.1
+java.version=21.0.3
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_IN
+Command-line arguments:  -os win32 -ws win32 -arch x86_64
+
+!ENTRY com.st.stm32cube.ide.mcu.informationcenter 4 4 2026-05-09 18:30:50.824
+!MESSAGE CubeMX plugin appears to be active, Log4j initialization might be too late.
+
+!ENTRY com.st.stm32cube.ide.mcu.informationcenter 1 1 2026-05-09 18:30:50.826
+!MESSAGE Log4j2 initialized with config file D:\FreeRTOSWorkspace\ProjectWorkspace\.metadata\.log4j2.xml
+
+!ENTRY com.st.stm32cube.ide.mcu.ide 1 1 2026-05-09 18:30:54.699
+!MESSAGE Started RMI Server, listening on port 41337
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-05-09 18:32:59.843
+!MESSAGE Indexed 'FreeRTOS_Project' (20 sources, 82 headers) in 2.83 sec: 4,775 declarations; 22,726 references; 0 unresolved inclusions; 1 syntax errors; 2 unresolved names (0.0073%)
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-05-09 19:07:29.234
+!MESSAGE Indexed 'FreeRTOS_Project' (35 sources, 99 headers) in 2.07 sec: 6,798 declarations; 31,742 references; 1 unresolved inclusions; 8 syntax errors; 23 unresolved names (0.06%)
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-05-10 00:04:57.029
+!MESSAGE Indexed 'FreeRTOS_Project' (33 sources, 100 headers) in 2.04 sec: 6,898 declarations; 33,055 references; 0 unresolved inclusions; 1 syntax errors; 2 unresolved names (0.005%)
