@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;FreeRTOS_Project&apos; to &apos;001_Tasks&apos;" description="Rename resource &apos;FreeRTOS_Project&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="/FreeRTOS_Project" name="001_Tasks" stamp="1778427978048" updateReferences="true"/>
+</session>
