@@ -99,6 +99,8 @@ int main(void)
   configASSERT( status == pdPASS);
   status = xTaskCreate(Task2, "Hello-world2", 200, "Task2",2 , &Task2Handler);
   configASSERT(status = pdPASS);
+
+  vTaskStartScheduler();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -237,7 +239,7 @@ static void Task1(void *Parameters)
 	while(1)
 	{
 		printf("%s\n",(char*)Parameters);
-		//taskYIELD(); // force context switching if you use co-operative preemption
+		taskYIELD(); // force context switching if you use co-operative preemption
 	}
 
 }
@@ -247,7 +249,7 @@ static void Task2(void *Parameters)
 	while(1)
 	{
 		printf("%s\n",(char*)Parameters);
-		//taskYIELD();  // force context switching if you use co-operative preemption
+		taskYIELD();  // force context switching if you use co-operative preemption
 	}
 
 }

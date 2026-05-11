@@ -1,4 +1,4 @@
-/* USER CODE BEGIN Header */
+  /* USER CODE BEGIN Header */
 /**
   ******************************************************************************
   * @file           : main.c
@@ -21,7 +21,9 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "stdio.h"
+#include "FreeRTOS.h"
+#include "task.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -51,7 +53,8 @@ void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 static void MX_USART2_UART_Init(void);
 /* USER CODE BEGIN PFP */
-
+static void Task1(void *Parameters);
+static void Task2(void *Parameters);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -67,7 +70,9 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-
+	BaseType_t    status;
+	TaskHandle_t  Task1Handler;
+	TaskHandle_t  Task2Handler;
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -90,6 +95,11 @@ int main(void)
   MX_GPIO_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
+  status = xTaskCreate(Task1, "Hello-world", 200, "Task1", 2, &Task1Handler);
+  configASSERT( status == pdPASS);
+  status = xTaskCreate(Task2, "Hello-world2", 200, "Task2",2 , &Task2Handler);
+  configASSERT(status = pdPASS);
+
 
   /* USER CODE END 2 */
 
@@ -223,6 +233,26 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+
+static void Task1(void *Parameters)
+{
+	while(1)
+	{
+		printf("%s\n",(char*)Parameters);
+		//taskYIELD(); // force context switching if you use co-operative preemption
+	}
+
+}
+
+static void Task2(void *Parameters)
+{
+	while(1)
+	{
+		printf("%s\n",(char*)Parameters);
+		//taskYIELD();  // force context switching if you use co-operative preemption
+	}
+
+}
 
 /* USER CODE END 4 */
 
