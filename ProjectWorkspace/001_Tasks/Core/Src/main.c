@@ -45,7 +45,7 @@
 UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
-
+#define DWT_CTRL (*(volatile uint32_t*)0xE0001000) /*DWT ctrl register adddress*/
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -95,6 +95,11 @@ int main(void)
   MX_GPIO_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
+  /*Set 0th bit to 1 to enable DWT_CCNT*/
+  DWT_CTRL |= (1<<0);
+  SEGGER_SYSVIEW_Conf();
+  SEGGER_SYSVIEW_Start();
+
   status = xTaskCreate(Task1, "Hello-world", 200, "Task1", 2, &Task1Handler);
   configASSERT( status == pdPASS);
   status = xTaskCreate(Task2, "Hello-world2", 200, "Task2",2 , &Task2Handler);
@@ -239,7 +244,7 @@ static void Task1(void *Parameters)
 	while(1)
 	{
 		printf("%s\n",(char*)Parameters);
-		taskYIELD(); // force context switching if you use co-operative preemption
+		//taskYIELD(); // force context switching if you use co-operative preemption
 	}
 
 }
@@ -249,7 +254,7 @@ static void Task2(void *Parameters)
 	while(1)
 	{
 		printf("%s\n",(char*)Parameters);
-		taskYIELD();  // force context switching if you use co-operative preemption
+		//taskYIELD();  // force context switching if you use co-operative preemption
 	}
 
 }
